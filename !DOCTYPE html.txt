@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHAVDAR – Tiffin • Snacks • Farsan | Nashik</title>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  margin:0;
+  background:#fff8e6;
+}
+header{
+  background:#e63946;
+  color:white;
+  text-align:center;
+  padding:20px;
+}
+nav{
+  background:#ffcc00;
+  text-align:center;
+  padding:10px;
+}
+nav a{
+  margin:8px;
+  text-decoration:none;
+  font-weight:bold;
+  color:black;
+}
+section{padding:25px;}
+h2{color:#e63946;}
+.menu-item{
+  background:white;
+  padding:15px;
+  margin:10px 0;
+  border-radius:10px;
+  box-shadow:0 0 5px #ccc;
+}
+.food-img{
+  width:100%;
+  max-height:180px;
+  object-fit:cover;
+  border-radius:10px;
+}
+.btn{
+  display:inline-block;
+  background:#25d366;
+  color:white;
+  padding:10px 15px;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:bold;
+  margin-top:10px;
+}
+input,textarea{
+  width:100%;
+  padding:10px;
+  margin:5px 0;
+}
+footer{
+  background:#e63946;
+  color:white;
+  text-align:center;
+  padding:15px;
+}
+
+/* Mobile Responsive */
+@media(max-width:600px){
+  nav a{display:block;}
+  section{padding:15px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>CHAVDAR</h1>
+  <p id="tagline">Nashik मधील ताजं • घरगुती • स्वादिष्ट फूड</p>
+</header>
+
+<nav>
+  <a href="#tiffin">Tiffin</a>
+  <a href="#snacks">Snacks</a>
+  <a href="#order">Order</a>
+  <a href="#pay">Payment</a>
+  <a href="#map">Location</a>
+</nav>
+
+<!-- Language Toggle -->
+<div style="text-align:center;padding:10px;">
+  <button onclick="setMarathi()">मराठी</button>
+  <button onclick="setEnglish()">English</button>
+</div>
+
+<section id="tiffin">
+<h2>🍱 Tiffin Service – ₹60</h2>
+<div class="menu-item">
+  <img src="images/tiffin.jpg" class="food-img">
+  <p>4 Chapati • Bhaji • Dal • Rice</p>
+  <a class="btn" href="https://wa.me/919999999999">Order on WhatsApp</a>
+</div>
+</section>
+
+<section id="snacks">
+<h2>🍩 Snacks</h2>
+
+<div class="menu-item">
+  <img src="images/pohe.jpg" class="food-img">
+  <p>Pohe – ₹25</p>
+</div>
+
+<div class="menu-item">
+  <img src="images/misal.jpg" class="food-img">
+  <p>Misal Pav – ₹40</p>
+</div>
+
+</section>
+
+<section id="order">
+<h2>🛒 Place Order</h2>
+<div class="menu-item">
+<form onsubmit="sendWA();return false;">
+  <input type="text" id="name" placeholder="Your Name" required>
+  <input type="text" id="items" placeholder="Order Items" required>
+  <textarea id="address" placeholder="Delivery Address" required></textarea>
+  <button class="btn">Send Order on WhatsApp</button>
+</form>
+</div>
+</section>
+
+<section id="pay">
+<h2>💳 Pay via UPI / GPay</h2>
+<div class="menu-item" style="text-align:center;">
+  <img src="images/upi-qr.png" width="200">
+  <p><strong>UPI ID:</strong> chavdar@upi</p>
+</div>
+</section>
+
+<section id="map">
+<h2>📍 Our Location</h2>
+<div class="menu-item">
+<iframe
+ src="https://www.google.com/maps?q=Nashik&output=embed"
+ width="100%" height="300" style="border-radius:10px;">
+</iframe>
+</div>
+</section>
+
+<footer>
+<p>© 2025 CHAVDAR – Nashik</p>
+</footer>
+
+<script>
+function sendWA(){
+  var n=document.getElementById("name").value;
+  var i=document.getElementById("items").value;
+  var a=document.getElementById("address").value;
+  var url="https://wa.me/919999999999?text="
+  +"Name:"+n+"%0AOrder:"+i+"%0AAddress:"+a;
+  window.open(url,'_blank');
+}
+
+function setEnglish(){
+  document.getElementById("tagline").innerText="Fresh • Homemade • Tasty Food in Nashik";
+}
+function setMarathi(){
+  document.getElementById("tagline").innerText="Nashik मधील ताजं • घरगुती • स्वादिष्ट फूड";
+}
+</script>
+
+</body>
+</html>
