@@ -3,72 +3,122 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CHAVDAR – Tiffin • Snacks • Farsan | Nashik</title>
+<title>CHAVDAR – Premium Tiffin & Snacks | Nashik</title>
 
 <style>
+/* ===== GLOBAL ===== */
 body{
-  font-family: Arial, sans-serif;
   margin:0;
-  background:#fff8e6;
-}
-header{
-  background:#e63946;
-  color:white;
-  text-align:center;
-  padding:20px;
-}
-nav{
-  background:#ffcc00;
-  text-align:center;
-  padding:10px;
-}
-nav a{
-  margin:8px;
-  text-decoration:none;
-  font-weight:bold;
-  color:black;
-}
-section{padding:25px;}
-h2{color:#e63946;}
-.menu-item{
-  background:white;
-  padding:15px;
-  margin:10px 0;
-  border-radius:10px;
-  box-shadow:0 0 5px #ccc;
-}
-.food-img{
-  width:100%;
-  max-height:180px;
-  object-fit:cover;
-  border-radius:10px;
-}
-.btn{
-  display:inline-block;
-  background:#25d366;
-  color:white;
-  padding:10px 15px;
-  border-radius:8px;
-  text-decoration:none;
-  font-weight:bold;
-  margin-top:10px;
-}
-input,textarea{
-  width:100%;
-  padding:10px;
-  margin:5px 0;
-}
-footer{
-  background:#e63946;
-  color:white;
-  text-align:center;
-  padding:15px;
+  font-family:'Segoe UI', Arial, sans-serif;
+  background:linear-gradient(135deg,#121212,#2b2b2b,#3a2f1c);
+  color:#f5f5f5;
 }
 
-/* Mobile Responsive */
+/* ===== HEADER ===== */
+header{
+  background:linear-gradient(120deg,#b11226,#e63946);
+  text-align:center;
+  padding:35px 20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.6);
+}
+header h1{
+  margin:0;
+  letter-spacing:4px;
+}
+header p{
+  opacity:0.9;
+}
+
+/* ===== NAV ===== */
+nav{
+  background:rgba(255,204,0,0.95);
+  padding:12px;
+  text-align:center;
+  position:sticky;
+  top:0;
+  z-index:999;
+}
+nav a{
+  margin:6px;
+  padding:8px 14px;
+  text-decoration:none;
+  color:#000;
+  font-weight:600;
+  border-radius:20px;
+  transition:0.3s;
+}
+nav a:hover{
+  background:#000;
+  color:#ffcc00;
+}
+
+/* ===== SECTIONS ===== */
+section{
+  padding:30px;
+}
+h2{
+  color:#ffcc00;
+  letter-spacing:1px;
+}
+
+/* ===== CARDS (GLASS EFFECT) ===== */
+.menu-item{
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,0.15);
+  padding:20px;
+  margin:15px 0;
+  border-radius:18px;
+  box-shadow:0 12px 30px rgba(0,0,0,0.5);
+}
+
+/* ===== IMAGES ===== */
+.food-img{
+  width:100%;
+  max-height:200px;
+  object-fit:cover;
+  border-radius:14px;
+  margin-bottom:10px;
+}
+
+/* ===== BUTTON ===== */
+.btn{
+  display:inline-block;
+  background:linear-gradient(135deg,#25d366,#128c7e);
+  color:white;
+  padding:12px 22px;
+  border-radius:30px;
+  text-decoration:none;
+  font-weight:bold;
+  box-shadow:0 8px 18px rgba(0,0,0,0.5);
+  transition:0.3s;
+}
+.btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 14px 28px rgba(0,0,0,0.7);
+}
+
+/* ===== FORM ===== */
+input,textarea{
+  width:100%;
+  padding:12px;
+  margin:6px 0;
+  border-radius:10px;
+  border:none;
+}
+
+/* ===== FOOTER ===== */
+footer{
+  background:#b11226;
+  text-align:center;
+  padding:18px;
+  margin-top:30px;
+}
+
+/* ===== MOBILE ===== */
 @media(max-width:600px){
-  nav a{display:block;}
-  section{padding:15px;}
+  section{padding:18px;}
+  header h1{font-size:26px;}
 }
 </style>
 </head>
@@ -88,7 +138,6 @@ footer{
   <a href="#map">Location</a>
 </nav>
 
-<!-- Language Toggle -->
 <div style="text-align:center;padding:10px;">
   <button onclick="setMarathi()">मराठी</button>
   <button onclick="setEnglish()">English</button>
@@ -105,17 +154,14 @@ footer{
 
 <section id="snacks">
 <h2>🍩 Snacks</h2>
-
 <div class="menu-item">
   <img src="images/pohe.jpg" class="food-img">
   <p>Pohe – ₹25</p>
 </div>
-
 <div class="menu-item">
   <img src="images/misal.jpg" class="food-img">
   <p>Misal Pav – ₹40</p>
 </div>
-
 </section>
 
 <section id="order">
@@ -141,10 +187,8 @@ footer{
 <section id="map">
 <h2>📍 Our Location</h2>
 <div class="menu-item">
-<iframe
- src="https://www.google.com/maps?q=Nashik&output=embed"
- width="100%" height="300" style="border-radius:10px;">
-</iframe>
+<iframe src="https://www.google.com/maps?q=Nashik&output=embed"
+ width="100%" height="300" style="border-radius:14px;border:none;"></iframe>
 </div>
 </section>
 
@@ -154,19 +198,14 @@ footer{
 
 <script>
 function sendWA(){
-  var n=document.getElementById("name").value;
-  var i=document.getElementById("items").value;
-  var a=document.getElementById("address").value;
-  var url="https://wa.me/919999999999?text="
-  +"Name:"+n+"%0AOrder:"+i+"%0AAddress:"+a;
-  window.open(url,'_blank');
+  var n=name.value,i=items.value,a=address.value;
+  window.open("https://wa.me/919999999999?text=Name:"+n+"%0AOrder:"+i+"%0AAddress:"+a);
 }
-
 function setEnglish(){
-  document.getElementById("tagline").innerText="Fresh • Homemade • Tasty Food in Nashik";
+  tagline.innerText="Fresh • Homemade • Tasty Food in Nashik";
 }
 function setMarathi(){
-  document.getElementById("tagline").innerText="Nashik मधील ताजं • घरगुती • स्वादिष्ट फूड";
+  tagline.innerText="Nashik मधील ताजं • घरगुती • स्वादिष्ट फूड";
 }
 </script>
 
